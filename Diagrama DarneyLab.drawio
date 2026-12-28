@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="aLaKMurAR0GyAFgK9VWU" name="Página-1">
+    <mxGraphModel dx="1414" dy="749" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="700" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#17324D;" value="Homelab — topología de red" vertex="1">
+          <mxGeometry height="36" width="520" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontStyle=1;" value="Internet&lt;br&gt;Fibra Movistar" vertex="1">
+          <mxGeometry height="70" width="120" x="40" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="router" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontStyle=1;" value="Router de compañía&lt;br&gt;Movistar" vertex="1">
+          <mxGeometry height="70" width="160" x="210" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontStyle=1;" value="Firewall&lt;br&gt;OPNsense&lt;br&gt;VLAN 40 · 192.168.40.1" vertex="1">
+          <mxGeometry height="92" width="190" x="430" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="switch" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontStyle=1;" value="Switch gestionable&lt;br&gt;TP-Link&lt;br&gt;192.168.10.8 · VLAN 10" vertex="1">
+          <mxGeometry height="82" width="190" x="710" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="VLAN 10 · Servidores&lt;br&gt;USV01 · 192.168.10.10&lt;br&gt;USV02 · 192.168.10.11&lt;br&gt;WSV01 (AD + AD CS) · 192.168.10.9&lt;br&gt;Switch · 192.168.10.8" vertex="1">
+          <mxGeometry height="145" width="260" x="300" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;" value="VLAN 20 · Almacenamiento&lt;br&gt;NAS TrueNAS&lt;br&gt;192.168.20.10&lt;br&gt;2x HDD 3TB" vertex="1">
+          <mxGeometry height="118" width="205" x="610" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan30" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="VLAN 30 · Clientes / Wi-Fi&lt;br&gt;Punto de acceso (AP)&lt;br&gt;SSID asociado a VLAN 30" vertex="1">
+          <mxGeometry height="110" width="205" x="865" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="vlan40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#666666;" value="VLAN 40 · Firewall / red&lt;br&gt;OPNsense · 192.168.40.1&lt;br&gt;Gateway y routing inter-VLAN" vertex="1">
+          <mxGeometry height="100" width="225" x="610" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#555555;" value="Enlaces OPNsense–switch y switch–AP: trunk 802.1Q para las VLAN necesarias. IP del switch en VLAN 10, según 192.168.10.8. Configurar reglas inter-VLAN y DHCP en OPNsense." vertex="1">
+          <mxGeometry height="48" width="990" x="40" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#555555;" value="Esquema lógico · las VLAN separan redes; el acceso entre ellas se controla en OPNsense." vertex="1">
+          <mxGeometry height="26" width="700" x="40" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="internet" style="endArrow=classic;strokeWidth=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="router" value="WAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="router" style="endArrow=classic;strokeWidth=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="fw" value="LAN / tránsito">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="fw" style="endArrow=classic;strokeWidth=2;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="switch" value="Trunk VLAN 10/20/30/40">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="switch" style="endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="vlan10" value="Access VLAN 10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="240" />
+              <mxPoint x="430" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="switch" style="endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="vlan20" value="Access VLAN 20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="254" />
+              <mxPoint x="713" y="254" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="switch" style="endArrow=classic;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="vlan30" value="Trunk / VLAN 30">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="968" y="151" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="switch" style="endArrow=classic;dashed=1;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;edgeStyle=orthogonalEdgeStyle;rounded=0;libavoidRouting=1;orthogonalLoop=1;jettySize=auto;html=1;" target="vlan40" value="VLAN 40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="805" y="246" />
+              <mxPoint x="831" y="246" />
+              <mxPoint x="831" y="445" />
+              <mxPoint x="723" y="445" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
