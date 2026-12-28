@@ -35,7 +35,7 @@ publicación pública en curso — ver sección "Próximos pasos")*
 
 ## 📍 Topología de red
 
-![Topología DARNEYLAB](TOPOLOGIA%20RED%20HOMELAB%20DARNEYLAB.jpg)
+![Topología DARNEYLAB](Topologia-Darneylab.png)
 
 Red segmentada en VLANs (servidores, almacenamiento, clientes/Wi-Fi,
 firewall), validada primero en Cisco Packet Tracer antes de aplicarla al
