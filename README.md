@@ -111,17 +111,26 @@ documenten.)*
 representativas en [`capturas/docker/`](capturas/docker/), se irán agregando
 a medida que se documenten.)*
 
-## 🔁 De Kubernetes a Docker: una decisión, no un accidente
+## 🔁 De Proxmox a Kubernetes a Docker: una decisión, no un accidente
 
-El homelab corrió originalmente sobre un **clúster k3s de 3 nodos** con alta
-disponibilidad. En diciembre de 2026 se retiró por completo y se reconstruyó
-todo desde cero en **Docker plano**, como ejercicio deliberado de práctica y
-por una razón concreta: para la escala real de este homelab (un puñado de
-servicios, dos servidores), Kubernetes añadía complejidad operativa
-(Longhorn, Traefik, CNI, etcd) sin un beneficio proporcional. Docker Compose
-resultó más simple de operar, depurar y documentar — la lección de ingeniería
-más valiosa de todo el proyecto no fue montar el clúster, sino reconocer
-cuándo desmontarlo.
+DARNEYLAB no empezó como está hoy — ha pasado por tres etapas, cada una una
+decisión consciente, no un intento fallido tapando al anterior:
+
+1. **Proxmox VE** — la base inicial del homelab, usada para las primeras
+   prácticas de virtualización antes de decidir llevar la infraestructura a
+   un clúster dedicado.
+2. **Kubernetes (k3s), 3 nodos en alta disponibilidad** — migración para
+   practicar orquestación de contenedores a nivel de clúster.
+3. **Docker plano (estado actual)** — en diciembre de 2026 se retiró el
+   clúster k3s por completo y se reconstruyó todo desde cero en Docker
+   Compose sobre dos servidores, por una razón concreta: para la escala real
+   de este homelab (un puñado de servicios, dos servidores), Kubernetes
+   añadía complejidad operativa (Longhorn, Traefik, CNI, etcd) sin un
+   beneficio proporcional. Docker Compose resultó más simple de operar,
+   depurar y documentar.
+
+La lección de ingeniería más valiosa de todo el proyecto no fue montar el
+clúster, sino reconocer cuándo desmontarlo.
 
 ## 🗺️ Progreso del proyecto
 
@@ -131,6 +140,7 @@ cuándo desmontarlo.
 | Simulación VLANs (Packet Tracer) | ✅ Completado |
 | Active Directory + PKI interna (wsv01) | ✅ Completado, en producción |
 | OPNsense (NAT, routing, firewall, DNS/DHCP redundante) | ✅ Completado |
+| Virtualización inicial (Proxmox VE) | 🗄️ Etapa superada — ver arriba |
 | Clúster Kubernetes (k3s, 3 nodos HA) | 🗄️ Retirado deliberadamente — ver arriba |
 | Migración completa a Docker (2 hosts) | ✅ Completado |
 | Redundancia DNS (Pi-hole doble + failover) | ✅ Completado, verificado en vivo |
