@@ -136,7 +136,7 @@ cuándo desmontarlo.
 | Redundancia DNS (Pi-hole doble + failover) | ✅ Completado, verificado en vivo |
 | Publicación pública segura (Cloudflare Tunnel + dominio propio `eu.org`) | 🔨 En curso |
 | Evidencia visual (capturas de OPNsense, AD, UniFi) | 📋 Pendiente |
-| Almacenamiento distribuido (TrueNAS) | 📋 Pendiente |
+| Almacenamiento distribuido (TrueNAS instalado, configurando discos) | 🔧 En curso |
 | Resiliencia ante cortes de energía (UPS) | 📋 Pendiente |
 
 ## 📬 Contacto
