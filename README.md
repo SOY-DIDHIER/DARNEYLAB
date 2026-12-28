@@ -43,12 +43,6 @@ hardware real:
 
 ![Simulación Packet Tracer](PACKET_TRACER_VLANS_SIMULACION.png.PNG)
 
-🗺️ **[Ver diagrama de red objetivo](Diagrama%20DarneyLab.drawio)** — el
-diseño final hacia el que avanza la segmentación (VLANs, interfaces,
-enlaces), abierto directamente en el visor de diagramas de GitHub. No todo
-lo que muestra está implementado todavía; se actualiza a medida que el
-homelab avanza (ver "Progreso del proyecto" más abajo).
-
 ## 🔥 OPNsense — Firewall y segmentación
 
 Firewall/router con segmentación en **7 interfaces/VLANs** (servidores,
