@@ -8,8 +8,8 @@ automatización) día a día desde hace meses.
 Documentado como registro técnico de decisiones, migraciones y problemas
 reales resueltos — incluyendo los que no salieron bien a la primera.
 
-🌐 Web en vivo: [darneylab.local](https://darneylab.local:8443/) *(red local;
-publicación pública en curso — ver sección "Próximos pasos")*
+🌐 Web disponible en red local (`darneylab.local`) — publicación pública en
+curso, ver "Progreso del proyecto" más abajo.
 
 ---
 
@@ -27,10 +27,11 @@ publicación pública en curso — ver sección "Próximos pasos")*
 
 | Equipo | Rol | Hardware |
 |---|---|---|
-| **usv01** | Ubuntu Server + Docker — media stack + Nextcloud + Pi-hole secundario | Intel i5-10500T (6c/12t), 32GB RAM |
-| **usv02** | Ubuntu Server + Docker — Vaultwarden, sitios web, automatización, Pi-hole primario | Intel i5-6500 (4c), 32GB RAM |
-| **wsv01** | Windows Server 2022 — Active Directory (AD DS) + PKI interna (AD CS) | Lenovo ThinkCentre M710q |
-| **OPNsense** | Firewall / router / DHCP+DNS | — |
+| **usv01** | Ubuntu Server + Docker — media stack + Nextcloud + Pi-hole secundario | Lenovo M90q, Intel i5-10500T (6c/12t), 32GB RAM |
+| **usv02** | Ubuntu Server + Docker — Vaultwarden, sitios web, automatización, Pi-hole primario | Lenovo M710, Intel i5-6500 (4c), 32GB RAM |
+| **wsv01** | Windows Server 2022 — Active Directory (AD DS) + PKI interna (AD CS) | Lenovo M700 |
+| **OPNsense** | Firewall / router / DHCP+DNS | Lenovo M700 |
+| **TrueNAS** | Almacenamiento (2× HDD 3TB) | Lenovo M700 |
 | Switch gestionable | TP-Link TL-SG608E | — |
 
 ## 📍 Topología de red
@@ -41,14 +42,14 @@ Red segmentada en VLANs (servidores, almacenamiento, clientes/Wi-Fi,
 firewall), validada primero en Cisco Packet Tracer antes de aplicarla al
 hardware real:
 
-![Simulación Packet Tracer](PACKET_TRACER_VLANS_SIMULACION.png.PNG)
+![Simulación Packet Tracer](PACKET_TRACER_VLANS_SIMULACION.png)
 
 ## 🔥 OPNsense — Firewall y segmentación
 
 Firewall/router con segmentación en **7 interfaces/VLANs** (servidores,
 almacenamiento, clientes Wi-Fi, administración, firewall, VPN), reglas de
-firewall por interfaz, DNS/DHCP redundante (ver sección DNS más abajo) y
-acceso remoto vía VPN WireGuard.
+firewall por interfaz, DNS/DHCP redundante entre los dos Pi-hole (ver
+"Servicios en producción" más abajo) y acceso remoto vía VPN WireGuard.
 
 *(Capturas de la configuración real — dashboard, interfaces/VLANs, reglas de
 firewall, DNS/DHCP, WireGuard — en [`capturas/opnsense/`](capturas/opnsense/),
@@ -133,7 +134,9 @@ cuándo desmontarlo.
 | Clúster Kubernetes (k3s, 3 nodos HA) | 🗄️ Retirado deliberadamente — ver arriba |
 | Migración completa a Docker (2 hosts) | ✅ Completado |
 | Redundancia DNS (Pi-hole doble + failover) | ✅ Completado, verificado en vivo |
-| Publicación pública segura (Cloudflare Tunnel + dominio propio) | 🔨 En curso |
+| Publicación pública segura (Cloudflare Tunnel + dominio propio `eu.org`) | 🔨 En curso |
+| Evidencia visual (capturas de OPNsense, AD, UniFi) | 📋 Pendiente |
+| Almacenamiento distribuido (TrueNAS) | 📋 Pendiente |
 | Resiliencia ante cortes de energía (UPS) | 📋 Pendiente |
 
 ## 📬 Contacto
